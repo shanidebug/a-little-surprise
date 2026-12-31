@@ -27,8 +27,10 @@ button:hover,.file-label:hover{transform:translateY(-2px);box-shadow:0 12px 35px
 .gift-wrap.open .lid{transform:rotate(-28deg) translate(-35px,-45px)}
 .gift-wrap.open .bow{transform:translate(-30px,-40px) rotate(-25deg);transition:1s}
 .hidden{display:none!important}
-.photo-frame{width:min(260px,75vw);aspect-ratio:4/5;margin:24px auto 20px;padding:9px;border-radius:18px;background:linear-gradient(135deg,#f0f5fa,#6f8eae,#dce7f2);box-shadow:0 15px 45px #0008}
-.photo-frame img{width:100%;height:100%;object-fit:cover;border-radius:11px;background:#0a1a2d}
+.photo-frame{width:min(280px,78vw);aspect-ratio:4/5;margin:34px auto 26px;padding:12px;position:relative;border-radius:22px;background:linear-gradient(135deg,#ffffff 0%,#91abc5 12%,#eaf3fc 24%,#526f91 48%,#dce7f2 72%,#718eae 88%,#ffffff 100%);box-shadow:0 0 0 1px #eaf3fc99,0 0 0 5px #102b4d,0 0 0 7px #b8cee5,0 18px 55px #000b,0 0 34px #9bc7ef55,inset 0 2px 5px #fff}
+.photo-frame:before{content:"";position:absolute;inset:5px;border:1px solid #f5f9ffb8;border-radius:16px;box-shadow:inset 0 0 12px #07142680;pointer-events:none;z-index:2}
+.photo-frame:after{content:"✦";position:absolute;left:50%;top:-19px;transform:translateX(-50%);color:#eaf3fc;font-size:21px;text-shadow:0 0 12px #9bc7ef,0 2px 5px #0009;z-index:3}
+.photo-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:12px;background:#0a1a2d;box-shadow:0 2px 12px #0008}
 .birthday{font-size:clamp(36px,9vw,68px);margin:14px 0 8px;color:#eef6ff;text-shadow:0 0 25px #8bc7ff8a}
 .name{font:600 17px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#b9d2eb}
 .message{font:15px/1.8 Arial,sans-serif;color:#c6d6e8;max-width:510px;margin:24px auto}
