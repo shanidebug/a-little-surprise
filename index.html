@@ -57,9 +57,7 @@ button:hover,.file-label:hover{transform:translateY(-2px);box-shadow:0 12px 35px
   </div>
   <div id="reveal" class="hidden">
     <div class="eyebrow">Today is all about celebrating you</div>
-    <div class="photo-frame"><img id="friendPhoto" alt="Ali Bilal's birthday photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%230b203a'/%3E%3Ccircle cx='200' cy='180' r='65' fill='%233c5d7e'/%3E%3Cpath d='M70 440 Q85 285 200 285 Q315 285 330 440' fill='%233c5d7e'/%3E%3Ctext x='200' y='475' text-anchor='middle' fill='%23dce7f2' font-size='16' font-family='Arial'%3EADD A PHOTO BELOW%3C/text%3E%3C/svg%3E"></div>
-    <label class="file-label" for="photoInput">Add / Change Photo</label>
-    <input id="photoInput" type="file" accept="image/*">
+    <div class="photo-frame"><img id="friendPhoto" alt="Ali Bilal's birthday photo" src="./ali-bilal.jpg"></div>
     <div class="birthday">Happy Birthday!</div>
     <div class="name">Ali Bilal</div>
     <p class="message">Wishing you a day filled with laughter, unforgettable moments, and all the happiness you deserve. Keep shining and keep being you!</p>
@@ -82,9 +80,6 @@ openBtn.addEventListener('click',openGift);gift.addEventListener('click',openGif
 document.getElementById('musicBtn').addEventListener('click',()=>{if(musicOn){birthdayAudio.pause();musicOn=false;document.getElementById('musicBtn').textContent='Play Birthday Song'}else{if(birthdayAudio.ended)birthdayAudio.currentTime=0;startMusic()}}); 
 birthdayAudio.addEventListener('ended',()=>{musicOn=false;document.getElementById('musicBtn').textContent='Play Birthday Song'});
 document.getElementById('againBtn').addEventListener('click',()=>{birthdayAudio.pause();birthdayAudio.currentTime=0;musicOn=false;document.getElementById('musicBtn').textContent='Play Birthday Song';document.querySelectorAll('.petal').forEach(p=>p.remove());reveal.classList.add('hidden');intro.classList.remove('hidden');gift.classList.remove('open')});
-const friendPhoto=document.getElementById('friendPhoto');
-try{const savedPhoto=localStorage.getItem('aliBilalBirthdayPhoto');if(savedPhoto)friendPhoto.src=savedPhoto}catch(e){}
-document.getElementById('photoInput').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f){const reader=new FileReader();reader.onload=()=>{friendPhoto.src=reader.result;try{localStorage.setItem('aliBilalBirthdayPhoto',reader.result)}catch(e){alert('Photo could not be saved in this browser. Please choose a smaller image.')}};reader.readAsDataURL(f)}});
 </script>
 </body>
 </html>
