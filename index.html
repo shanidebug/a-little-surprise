@@ -40,7 +40,9 @@ button:hover,.file-label:hover{transform:translateY(-2px);box-shadow:0 12px 35px
 .secondary{background:transparent;color:#dce7f2;border-color:#91aac4}
 #photoInput{display:none}.hint{font:12px/1.6 Arial,sans-serif;color:#91a9c3;margin:18px auto 0}
 .petal{position:fixed;top:-30px;z-index:5;pointer-events:none;font-size:18px;animation:fall linear forwards;opacity:.9}
+.party-popper{position:fixed;top:-55px;z-index:8;pointer-events:none;font-size:clamp(27px,6vw,42px);line-height:1;filter:drop-shadow(0 3px 5px #0008);animation:popperFall var(--duration) cubic-bezier(.25,.55,.45,.95) forwards}
 @keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(720deg);opacity:.05}}
+@keyframes popperFall{0%{transform:translate3d(0,-5vh,0) rotate(-35deg) scale(.75);opacity:0}10%{opacity:1}50%{transform:translate3d(var(--drift),52vh,0) rotate(240deg) scale(1.12)}100%{transform:translate3d(calc(var(--drift) * -0.35),115vh,0) rotate(650deg) scale(.8);opacity:.08}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -74,14 +76,19 @@ button:hover,.file-label:hover{transform:translateY(-2px);box-shadow:0 12px 35px
 const gift=document.getElementById('gift'),openBtn=document.getElementById('openBtn'),intro=document.getElementById('intro'),reveal=document.getElementById('reveal');
 const birthdayAudio=new Audio('./birthday_audio_combined.mp3');
 birthdayAudio.preload='auto';
-let musicOn=false;
-function startMusic(){birthdayAudio.play().then(()=>{musicOn=true;document.getElementById('musicBtn').textContent='Pause Song'}).catch(()=>{musicOn=false;document.getElementById('musicBtn').textContent='Play Birthday Song'})}
+let musicOn=false,partyRainTimer=null;
+function popSound(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ctx=new AC(),now=ctx.currentTime;const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='triangle';osc.frequency.setValueAtTime(620,now);osc.frequency.exponentialRampToValueAtTime(115,now+.16);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.20,now+.008);gain.gain.exponentialRampToValueAtTime(.0001,now+.19);osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+.2);osc.onended=()=>ctx.close()}catch(e){}}
+function dropPartyPoppers(){const p=document.createElement('span');p.className='party-popper';p.textContent=['🎉','🎊','🎉','🎊'][Math.floor(Math.random()*4)];p.style.left=(Math.random()*92+2)+'vw';p.style.setProperty('--drift',(Math.random()*180-90)+'px');p.style.setProperty('--duration',(4.5+Math.random()*3)+'s');document.body.appendChild(p);setTimeout(()=>p.remove(),8000)}
+function startPartyRain(){if(partyRainTimer)return;dropPartyPoppers();partyRainTimer=setInterval(()=>{dropPartyPoppers();if(Math.random()>.55)dropPartyPoppers()},520)}
+function stopPartyRain(){if(partyRainTimer){clearInterval(partyRainTimer);partyRainTimer=null}}
+function startMusic(){birthdayAudio.play().then(()=>{musicOn=true;document.getElementById('musicBtn').textContent='Pause Song';startPartyRain()}).catch(()=>{musicOn=false;document.getElementById('musicBtn').textContent='Play Birthday Song';stopPartyRain()})}
 function petals(){const chars=['✿','❀','✧','❋'];for(let i=0;i<48;i++){const p=document.createElement('span');p.className='petal';p.textContent=chars[Math.floor(Math.random()*chars.length)];p.style.left=Math.random()*100+'vw';p.style.setProperty('--drift',(Math.random()*180-90)+'px');p.style.animationDuration=(4+Math.random()*5)+'s';p.style.animationDelay=(Math.random()*2)+'s';p.style.color=['#dce7f2','#9bc7ef','#ffffff'][i%3];document.body.appendChild(p);setTimeout(()=>p.remove(),11000)}}
-function openGift(){if(!intro.classList.contains('hidden')){gift.classList.add('open');startMusic();petals();setTimeout(()=>{intro.classList.add('hidden');reveal.classList.remove('hidden');petals()},850)}}
+function openGift(){if(!intro.classList.contains('hidden')){gift.classList.add('open');popSound();startMusic();petals();setTimeout(()=>{intro.classList.add('hidden');reveal.classList.remove('hidden');petals()},850)}}
 openBtn.addEventListener('click',openGift);gift.addEventListener('click',openGift);gift.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
-document.getElementById('musicBtn').addEventListener('click',()=>{if(musicOn){birthdayAudio.pause();musicOn=false;document.getElementById('musicBtn').textContent='Play Birthday Song'}else{if(birthdayAudio.ended)birthdayAudio.currentTime=0;startMusic()}}); 
-birthdayAudio.addEventListener('ended',()=>{musicOn=false;document.getElementById('musicBtn').textContent='Play Birthday Song'});
-document.getElementById('againBtn').addEventListener('click',()=>{birthdayAudio.pause();birthdayAudio.currentTime=0;musicOn=false;document.getElementById('musicBtn').textContent='Play Birthday Song';document.querySelectorAll('.petal').forEach(p=>p.remove());reveal.classList.add('hidden');intro.classList.remove('hidden');gift.classList.remove('open')});
+document.getElementById('musicBtn').addEventListener('click',()=>{if(musicOn){birthdayAudio.pause();musicOn=false;stopPartyRain();document.getElementById('musicBtn').textContent='Play Birthday Song'}else{if(birthdayAudio.ended)birthdayAudio.currentTime=0;startMusic()}}); 
+birthdayAudio.addEventListener('pause',()=>{stopPartyRain()});
+birthdayAudio.addEventListener('ended',()=>{musicOn=false;stopPartyRain();document.getElementById('musicBtn').textContent='Play Birthday Song'});
+document.getElementById('againBtn').addEventListener('click',()=>{birthdayAudio.pause();birthdayAudio.currentTime=0;musicOn=false;stopPartyRain();document.getElementById('musicBtn').textContent='Play Birthday Song';document.querySelectorAll('.petal,.party-popper').forEach(p=>p.remove());reveal.classList.add('hidden');intro.classList.remove('hidden');gift.classList.remove('open')});
 </script>
 </body>
 </html>
