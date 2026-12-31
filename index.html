@@ -72,7 +72,7 @@ button:hover,.file-label:hover{transform:translateY(-2px);box-shadow:0 12px 35px
 </main>
 <script>
 const gift=document.getElementById('gift'),openBtn=document.getElementById('openBtn'),intro=document.getElementById('intro'),reveal=document.getElementById('reveal');
-const birthdayAudio=new Audio('./birthday_voice_chora_then_dosti.mp3');
+const birthdayAudio=new Audio('./birthday_audio_combined.mp3');
 birthdayAudio.preload='auto';
 let musicOn=false;
 function startMusic(){birthdayAudio.play().then(()=>{musicOn=true;document.getElementById('musicBtn').textContent='Pause Song'}).catch(()=>{musicOn=false;document.getElementById('musicBtn').textContent='Play Birthday Song'})}
