@@ -32,10 +32,20 @@ button:hover,.file-label:hover{transform:translateY(-2px);box-shadow:0 12px 35px
 .gift-wrap.open .lid{transform:rotate(-28deg) translate(-35px,-45px)}
 .gift-wrap.open .bow{transform:translate(-30px,-40px) rotate(-25deg);transition:1s}
 .hidden{display:none!important}
-.photo-frame{width:min(280px,78vw);aspect-ratio:4/5;margin:38px auto 30px;padding:18px;position:relative;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.48),rgba(102,202,255,.13) 18%,rgba(11,48,82,.82) 48%,rgba(192,239,255,.35) 76%,rgba(255,255,255,.68));border:1px solid rgba(220,247,255,.9);box-shadow:0 0 0 1px #65caff88,0 0 18px #54c8ff99,0 0 42px #168ee866,0 22px 45px #000b,inset 2px 2px 5px #ffffffb8,inset -3px -4px 10px #061a30cc;isolation:isolate}
-.photo-frame:before{content:"";position:absolute;inset:6px;border-radius:12px;border:2px solid rgba(180,235,255,.8);background:linear-gradient(145deg,rgba(255,255,255,.24),transparent 22%,rgba(66,174,232,.12) 78%,rgba(255,255,255,.2));box-shadow:inset 0 0 12px #b8edff66,0 0 10px #6fd8ff66;pointer-events:none;z-index:2}
-.photo-frame:after{content:"";position:absolute;inset:2px;border-radius:15px;border-top:3px solid #e8fbff; border-left:2px solid #a8eaff; border-right:3px solid #317eae; border-bottom:4px solid #17466d;box-shadow:0 0 12px #8de4ffcc,0 0 25px #38aef088,inset 0 0 9px #e6fbff88;pointer-events:none;z-index:3}
-.photo-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:7px;background:#0a1a2d;box-shadow:0 5px 18px #000a;position:relative;z-index:1}
+/* Gold frame upgrade inspired by design #2; page text and audio logic remain unchanged */
+.photo-frame{width:min(280px,78vw);aspect-ratio:4/5;margin:48px auto 30px;padding:13px;position:relative;border-radius:3px;background:linear-gradient(135deg,#fff0a8 0%,#b77916 14%,#ffdc72 28%,#7b4a0b 48%,#f8cf59 68%,#8e5a12 86%,#ffe9a0 100%);border:2px solid #f4d16b;box-shadow:0 0 0 1px #5c390d,0 0 18px #d99a28a8,0 0 38px #a86c1d55,0 22px 45px #000b,inset 2px 2px 5px #fff4c7;isolation:isolate;transform:rotate(-2.2deg)}
+.photo-frame:before{content:"";position:absolute;inset:5px;border:1px solid #ffe8a0;background:linear-gradient(145deg,rgba(255,255,255,.15),transparent 25%,rgba(40,20,0,.13));pointer-events:none;z-index:2}
+.photo-frame:after{content:"";position:absolute;inset:-5px;border:1px solid #dba83f;box-shadow:0 0 8px #e9b94e88,inset 0 0 5px #ffe9a0;pointer-events:none;z-index:3}
+.photo-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:1px;background:#0a1a2d;box-shadow:0 5px 18px #000a;position:relative;z-index:1}
+.frame-crown{position:absolute;z-index:5;top:-45px;left:50%;transform:translateX(-50%) rotate(2deg);font:58px/1 Georgia,serif;color:#ffd66b;text-shadow:0 2px 0 #80500c,0 0 12px #ffc64e;filter:drop-shadow(0 3px 3px #0009)}
+.frame-balloon{position:absolute;z-index:4;right:-36px;width:39px;height:52px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 30% 23%,#fff1bd 0 5%,#ffdf82 15%,#d89a25 48%,#8e5a0e 82%,#f7cf68 100%);box-shadow:inset -5px -4px 8px #75450766,0 3px 10px #0008,0 0 10px #dca12b66}
+.frame-balloon:after{content:"";position:absolute;left:17px;bottom:-7px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:8px solid #c68a1e}
+.frame-balloon:before{content:"";position:absolute;left:19px;top:50px;width:1px;height:50px;background:#d9ad53;opacity:.8}
+.balloon-one{top:-38px;right:-30px;transform:rotate(8deg)}
+.balloon-two{top:20px;right:-48px;width:33px;height:45px;transform:rotate(-8deg)}
+.balloon-two:before{top:43px;height:56px}
+.frame-heart{position:absolute;z-index:5;color:#ffd15a;font:30px/1 Georgia,serif;text-shadow:0 0 8px #e6a92e}
+.heart-one{left:-35px;top:28px}.heart-two{left:-28px;bottom:24px;font-size:25px}
 .birthday{font-size:clamp(36px,9vw,68px);margin:14px 0 8px;color:#eef6ff;text-shadow:0 0 25px #8bc7ff8a}
 .name{font:600 17px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#b9d2eb}
 .message{font:15px/1.8 Arial,sans-serif;color:#c6d6e8;max-width:510px;margin:24px auto}
@@ -65,7 +75,14 @@ button:hover,.file-label:hover{transform:translateY(-2px);box-shadow:0 12px 35px
   </div>
   <div id="reveal" class="hidden">
     <div class="eyebrow">Today is all about celebrating you</div>
-    <div class="photo-frame"><img id="friendPhoto" alt="Ali Bilal's birthday photo" src="./ali-bilal.jpg"></div>
+    <div class="photo-frame">
+      <span class="frame-crown" aria-hidden="true">♛</span>
+      <span class="frame-balloon balloon-one" aria-hidden="true"></span>
+      <span class="frame-balloon balloon-two" aria-hidden="true"></span>
+      <span class="frame-heart heart-one" aria-hidden="true">♡</span>
+      <span class="frame-heart heart-two" aria-hidden="true">♡</span>
+      <img id="friendPhoto" alt="Ali Bilal's birthday photo" src="./ali-bilal.jpg">
+    </div>
     <div class="birthday">Happy Birthday!</div>
     <div class="name">Ali Bilal</div>
     <p class="message">Wishing you a day filled with laughter, unforgettable moments, and all the happiness you deserve. Keep shining and keep being you!</p>
