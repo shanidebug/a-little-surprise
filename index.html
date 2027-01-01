@@ -39,12 +39,8 @@ button:hover,.file-label:hover{transform:translateY(-2px);box-shadow:0 12px 35px
 .controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
 .secondary{background:transparent;color:#dce7f2;border-color:#91aac4}
 #photoInput{display:none}.hint{font:12px/1.6 Arial,sans-serif;color:#91a9c3;margin:18px auto 0}
-.confetti-cannon{position:fixed;z-index:7;bottom:2vh;width:42px;height:150px;border-radius:12px 12px 8px 8px;background:linear-gradient(90deg,#f4f7fb,#aebdce 45%,#fff 72%,#71869d);border:1px solid #eaf4ff;box-shadow:0 8px 24px #0008;pointer-events:none}
-.confetti-cannon.left{left:5vw;transform:rotate(27deg);transform-origin:bottom center}
-.confetti-cannon.right{right:5vw;transform:rotate(-27deg);transform-origin:bottom center}
-.confetti-cannon:before{content:"";position:absolute;top:-7px;left:4px;width:32px;height:13px;border-radius:50%;background:linear-gradient(#20364e,#dce7f2 45%,#71869d);border:1px solid #eaf4ff}
-.confetti-piece{position:fixed;z-index:9;top:82vh;width:10px;height:19px;border-radius:1px;pointer-events:none;box-shadow:0 1px 3px #0004;animation:confettiBurst var(--duration) cubic-bezier(.18,.62,.38,1) forwards;will-change:transform,opacity}
-@keyframes confettiBurst{0%{transform:translate3d(0,0,0) rotate(0deg) scale(.65);opacity:0}7%{opacity:1}42%{transform:translate3d(var(--dx),-82vh,0) rotate(520deg) scale(1.08);opacity:1}68%{transform:translate3d(calc(var(--dx) * 1.25),-55vh,0) rotate(760deg) scale(1);opacity:1}100%{transform:translate3d(calc(var(--dx) * 1.55),18vh,0) rotate(1100deg) scale(.8);opacity:0}}
+.confetti-piece{position:fixed;z-index:9;top:-28px;width:10px;height:19px;border-radius:1px;pointer-events:none;box-shadow:0 1px 3px #0004;animation:confettiFall var(--duration) linear forwards;will-change:transform,opacity}
+@keyframes confettiFall{0%{transform:translate3d(0,-4vh,0) rotate(0deg);opacity:0}8%{opacity:1}100%{transform:translate3d(var(--dx),110vh,0) rotate(900deg);opacity:.12}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -80,16 +76,16 @@ const birthdayAudio=new Audio('./birthday_audio_combined.mp3');
 birthdayAudio.preload='auto';
 let musicOn=false,partyRainTimer=null;
 function popSound(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ctx=new AC(),now=ctx.currentTime;const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='triangle';osc.frequency.setValueAtTime(620,now);osc.frequency.exponentialRampToValueAtTime(115,now+.16);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.20,now+.008);gain.gain.exponentialRampToValueAtTime(.0001,now+.19);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(now+.2);osc.onended=()=>ctx.close()}catch(e){}}
-function dropConfetti(){const colors=['#ffcf33','#ff4f75','#22c878','#32a9ff','#b45cff','#ffffff','#ff8a32'];for(let i=0;i<20;i++){const p=document.createElement('i');p.className='confetti-piece';const fromLeft=Math.random()>.5;p.style.left=(fromLeft?6+Math.random()*5:89+Math.random()*5)+'vw';p.style.background=colors[Math.floor(Math.random()*colors.length)];p.style.setProperty('--dx',(fromLeft?1:-1)*(8+Math.random()*65)+'vw');p.style.setProperty('--duration',(3.8+Math.random()*2.2)+'s');p.style.animationDelay=(Math.random()*.18)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),6500)}}
-function startPartyRain(){if(partyRainTimer)return;document.querySelectorAll('.confetti-cannon').forEach(p=>p.remove());['left','right'].forEach(side=>{const cannon=document.createElement('div');cannon.className='confetti-cannon '+side;document.body.appendChild(cannon)});dropConfetti();partyRainTimer=setInterval(dropConfetti,360)}
-function stopPartyRain(){if(partyRainTimer){clearInterval(partyRainTimer);partyRainTimer=null}document.querySelectorAll('.confetti-piece,.confetti-cannon').forEach(p=>p.remove())}
+function dropConfetti(){const colors=['#ffcf33','#ff4f75','#22c878','#32a9ff','#b45cff','#ffffff','#ff8a32'];for(let i=0;i<9;i++){const p=document.createElement('i');p.className='confetti-piece';p.style.left=(Math.random()*100)+'vw';p.style.background=colors[Math.floor(Math.random()*colors.length)];p.style.setProperty('--dx',(Math.random()*34-17)+'vw');p.style.setProperty('--duration',(4.5+Math.random()*3.5)+'s');p.style.animationDelay=(Math.random()*.7)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),8500)}}
+function startPartyRain(){if(partyRainTimer)return;dropConfetti();partyRainTimer=setInterval(dropConfetti,650)}
+function stopPartyRain(){if(partyRainTimer){clearInterval(partyRainTimer);partyRainTimer=null}document.querySelectorAll('.confetti-piece').forEach(p=>p.remove())}
 function startMusic(){birthdayAudio.play().then(()=>{musicOn=true;document.getElementById('musicBtn').textContent='Pause Song';startPartyRain()}).catch(()=>{musicOn=false;document.getElementById('musicBtn').textContent='Play Birthday Song';stopPartyRain()})}
 function openGift(){if(!intro.classList.contains('hidden')){gift.classList.add('open');popSound();startMusic();setTimeout(()=>{intro.classList.add('hidden');reveal.classList.remove('hidden')},850)}}
 openBtn.addEventListener('click',openGift);gift.addEventListener('click',openGift);gift.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
 document.getElementById('musicBtn').addEventListener('click',()=>{if(musicOn){birthdayAudio.pause();musicOn=false;stopPartyRain();document.getElementById('musicBtn').textContent='Play Birthday Song'}else{if(birthdayAudio.ended)birthdayAudio.currentTime=0;startMusic()}}); 
 birthdayAudio.addEventListener('pause',()=>{stopPartyRain()});
 birthdayAudio.addEventListener('ended',()=>{musicOn=false;stopPartyRain();document.getElementById('musicBtn').textContent='Play Birthday Song'});
-document.getElementById('againBtn').addEventListener('click',()=>{birthdayAudio.pause();birthdayAudio.currentTime=0;musicOn=false;stopPartyRain();document.getElementById('musicBtn').textContent='Play Birthday Song';document.querySelectorAll('.confetti-piece,.confetti-cannon').forEach(p=>p.remove());reveal.classList.add('hidden');intro.classList.remove('hidden');gift.classList.remove('open')});
+document.getElementById('againBtn').addEventListener('click',()=>{birthdayAudio.pause();birthdayAudio.currentTime=0;musicOn=false;stopPartyRain();document.getElementById('musicBtn').textContent='Play Birthday Song';document.querySelectorAll('.confetti-piece').forEach(p=>p.remove());reveal.classList.add('hidden');intro.classList.remove('hidden');gift.classList.remove('open')});
 </script>
 </body>
 </html>
