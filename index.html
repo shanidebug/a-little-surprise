@@ -19,7 +19,7 @@ button:hover,.file-label:hover{transform:translateY(-2px);box-shadow:0 12px 35px
 .gift-wrap{margin:32px auto 24px;width:190px;height:170px;position:relative;cursor:pointer;filter:drop-shadow(0 15px 18px #0008);animation:giftFloat 2.2s ease-in-out infinite}
 @keyframes giftFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 #openBtn{animation:openWiggle 1.8s ease-in-out infinite;transform-origin:center}
-@keyframes openWiggle{0%,78%,100%{transform:rotate(0) scale(1)}82%{transform:rotate(-2deg) scale(1.025)}86%{transform:rotate(2deg) scale(1.025)}90%{transform:rotate(-1deg)}94%{transform:rotate(1deg)}}
+@keyframes openWiggle{0%,68%,100%{transform:rotate(0) scale(1)}73%{transform:rotate(-3deg) scale(1.04)}78%{transform:rotate(3deg) scale(1.04)}83%{transform:rotate(-2.5deg) scale(1.03)}88%{transform:rotate(2.5deg) scale(1.03)}93%{transform:rotate(-1deg)}}
 .gift-wrap:not(.open) .lid{animation:lidFloat 1.35s ease-in-out infinite}
 @keyframes lidFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(-1.5deg)}}
 .gift{position:absolute;left:25px;bottom:0;width:140px;height:112px;background:linear-gradient(135deg,#9bb8d4,#456b91 55%,#203d5d);border:1px solid #d6e5f5;border-radius:5px 5px 12px 12px}
@@ -98,7 +98,7 @@ function dropConfetti(){const colors=['#ffcf33','#ff4f75','#22c878','#32a9ff','#
 function startPartyRain(){if(partyRainTimer)return;dropConfetti();partyRainTimer=setInterval(dropConfetti,650)}
 function stopPartyRain(){if(partyRainTimer){clearInterval(partyRainTimer);partyRainTimer=null}document.querySelectorAll('.confetti-piece').forEach(p=>p.remove())}
 function startMusic(){birthdayAudio.play().then(()=>{musicOn=true;document.getElementById('musicBtn').textContent='Pause Song'}).catch(()=>{musicOn=false;document.getElementById('musicBtn').textContent='Play Birthday Song';stopPartyRain()})}
-function openGift(){if(!intro.classList.contains('hidden')){openBtn.disabled=true;gift.classList.add('open');startMusic();setTimeout(()=>{intro.classList.add('hidden');reveal.classList.remove('hidden');popSound();setTimeout(()=>{blastConfetti();startPartyRain()},280)},1250)}}
+function openGift(){if(!intro.classList.contains('hidden')){openBtn.disabled=true;gift.classList.add('open');popSound();startMusic();setTimeout(()=>{blastConfetti();startPartyRain()},180);setTimeout(()=>{intro.classList.add('hidden');reveal.classList.remove('hidden')},1050)}}
 openBtn.addEventListener('click',openGift);gift.addEventListener('click',openGift);gift.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
 document.getElementById('musicBtn').addEventListener('click',()=>{if(musicOn){birthdayAudio.pause();musicOn=false;stopPartyRain();document.getElementById('musicBtn').textContent='Play Birthday Song'}else{if(birthdayAudio.ended)birthdayAudio.currentTime=0;startMusic()}}); 
 birthdayAudio.addEventListener('pause',()=>{stopPartyRain()});
