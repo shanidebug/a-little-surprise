@@ -16,7 +16,12 @@ h1{font-size:clamp(34px,8vw,62px);line-height:1.06;margin:18px 0 12px;color:#f3f
 .sub{font:14px/1.7 Arial,sans-serif;color:var(--muted);max-width:480px;margin:0 auto 26px}
 button,.file-label{border:1px solid #d6e5f5;background:linear-gradient(135deg,#e6eff8,#9bb7d2);color:#10233b;border-radius:999px;padding:14px 25px;font:700 12px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 30px #9bc7ef30;transition:.25s}
 button:hover,.file-label:hover{transform:translateY(-2px);box-shadow:0 12px 35px #9bc7ef55}
-.gift-wrap{margin:32px auto 24px;width:190px;height:170px;position:relative;cursor:pointer;filter:drop-shadow(0 15px 18px #0008)}
+.gift-wrap{margin:32px auto 24px;width:190px;height:170px;position:relative;cursor:pointer;filter:drop-shadow(0 15px 18px #0008);animation:giftFloat 2.2s ease-in-out infinite}
+@keyframes giftFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+#openBtn{animation:openWiggle 1.8s ease-in-out infinite;transform-origin:center}
+@keyframes openWiggle{0%,78%,100%{transform:rotate(0) scale(1)}82%{transform:rotate(-2deg) scale(1.025)}86%{transform:rotate(2deg) scale(1.025)}90%{transform:rotate(-1deg)}94%{transform:rotate(1deg)}}
+.gift-wrap:not(.open) .lid{animation:lidFloat 1.35s ease-in-out infinite}
+@keyframes lidFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(-1.5deg)}}
 .gift{position:absolute;left:25px;bottom:0;width:140px;height:112px;background:linear-gradient(135deg,#9bb8d4,#456b91 55%,#203d5d);border:1px solid #d6e5f5;border-radius:5px 5px 12px 12px}
 .gift:before{content:"";position:absolute;left:57px;top:0;width:25px;height:100%;background:linear-gradient(90deg,#dce7f2,#829fbd,#e8f1fa)}
 .lid{position:absolute;z-index:2;left:15px;top:35px;width:160px;height:34px;border:1px solid #e7f0fa;border-radius:7px;background:linear-gradient(#dce7f2,#829fbd);transform-origin:12% 90%;transition:transform 1s cubic-bezier(.2,.8,.2,1),top 1s}
@@ -92,8 +97,8 @@ function blastConfetti(){const colors=['#ffcf33','#ff4f75','#22c878','#32a9ff','
 function dropConfetti(){const colors=['#ffcf33','#ff4f75','#22c878','#32a9ff','#b45cff','#ffffff','#ff8a32'];for(let i=0;i<9;i++){const p=document.createElement('i');p.className='confetti-piece';p.style.left=(Math.random()*100)+'vw';p.style.background=colors[Math.floor(Math.random()*colors.length)];p.style.setProperty('--dx',(Math.random()*34-17)+'vw');p.style.setProperty('--duration',(4.5+Math.random()*3.5)+'s');p.style.animationDelay=(Math.random()*.7)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),8500)}}
 function startPartyRain(){if(partyRainTimer)return;dropConfetti();partyRainTimer=setInterval(dropConfetti,650)}
 function stopPartyRain(){if(partyRainTimer){clearInterval(partyRainTimer);partyRainTimer=null}document.querySelectorAll('.confetti-piece').forEach(p=>p.remove())}
-function startMusic(){birthdayAudio.play().then(()=>{musicOn=true;document.getElementById('musicBtn').textContent='Pause Song';startPartyRain()}).catch(()=>{musicOn=false;document.getElementById('musicBtn').textContent='Play Birthday Song';stopPartyRain()})}
-function openGift(){if(!intro.classList.contains('hidden')){gift.classList.add('open');popSound();blastConfetti();startMusic();setTimeout(()=>{intro.classList.add('hidden');reveal.classList.remove('hidden')},850)}}
+function startMusic(){birthdayAudio.play().then(()=>{musicOn=true;document.getElementById('musicBtn').textContent='Pause Song'}).catch(()=>{musicOn=false;document.getElementById('musicBtn').textContent='Play Birthday Song';stopPartyRain()})}
+function openGift(){if(!intro.classList.contains('hidden')){openBtn.disabled=true;gift.classList.add('open');startMusic();setTimeout(()=>{intro.classList.add('hidden');reveal.classList.remove('hidden');popSound();setTimeout(()=>{blastConfetti();startPartyRain()},280)},1250)}}
 openBtn.addEventListener('click',openGift);gift.addEventListener('click',openGift);gift.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
 document.getElementById('musicBtn').addEventListener('click',()=>{if(musicOn){birthdayAudio.pause();musicOn=false;stopPartyRain();document.getElementById('musicBtn').textContent='Play Birthday Song'}else{if(birthdayAudio.ended)birthdayAudio.currentTime=0;startMusic()}}); 
 birthdayAudio.addEventListener('pause',()=>{stopPartyRain()});
