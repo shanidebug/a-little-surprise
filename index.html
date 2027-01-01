@@ -75,17 +75,17 @@ button:hover,.file-label:hover{transform:translateY(-2px);box-shadow:0 12px 35px
 const gift=document.getElementById('gift'),openBtn=document.getElementById('openBtn'),intro=document.getElementById('intro'),reveal=document.getElementById('reveal');
 const birthdayAudio=new Audio('./birthday_audio_combined.mp3');
 birthdayAudio.preload='auto';
+const explosionAudio=new Audio('./explosion.mp3');
+explosionAudio.preload='auto';
+explosionAudio.volume=1;
 let musicOn=false,partyRainTimer=null;
-function popSound(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ctx=new AC();const now=ctx.currentTime;
-  // Layered cinematic party-impact sound: deep thump, sharp crack and short airy tail.
-  const master=ctx.createGain();master.gain.setValueAtTime(.82,now);master.connect(ctx.destination);
-  const sub=ctx.createOscillator(),subGain=ctx.createGain();sub.type='sine';sub.frequency.setValueAtTime(92,now);sub.frequency.exponentialRampToValueAtTime(30,now+.62);subGain.gain.setValueAtTime(.0001,now);subGain.gain.exponentialRampToValueAtTime(.72,now+.018);subGain.gain.exponentialRampToValueAtTime(.0001,now+.68);sub.connect(subGain);subGain.connect(master);sub.start(now);sub.stop(now+.7);
-  const mid=ctx.createOscillator(),midGain=ctx.createGain();mid.type='triangle';mid.frequency.setValueAtTime(180,now);mid.frequency.exponentialRampToValueAtTime(54,now+.28);midGain.gain.setValueAtTime(.0001,now);midGain.gain.exponentialRampToValueAtTime(.24,now+.009);midGain.gain.exponentialRampToValueAtTime(.0001,now+.32);mid.connect(midGain);midGain.connect(master);mid.start(now);mid.stop(now+.34);
-  const n=Math.floor(ctx.sampleRate*.72),buf=ctx.createBuffer(1,n,ctx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<n;i++){const t=i/n;data[i]=(Math.random()*2-1)*(Math.pow(1-t,3)*.9);}
-  const noise=ctx.createBufferSource(),hp=ctx.createBiquadFilter(),lp=ctx.createBiquadFilter(),ng=ctx.createGain();noise.buffer=buf;hp.type='highpass';hp.frequency.setValueAtTime(380,now);lp.type='lowpass';lp.frequency.setValueAtTime(5200,now);lp.frequency.exponentialRampToValueAtTime(700,now+.5);ng.gain.setValueAtTime(.0001,now);ng.gain.exponentialRampToValueAtTime(.48,now+.006);ng.gain.exponentialRampToValueAtTime(.0001,now+.7);noise.connect(hp);hp.connect(lp);lp.connect(ng);ng.connect(master);noise.start(now);noise.stop(now+.72);
-  const tail=ctx.createOscillator(),tg=ctx.createGain();tail.type='sine';tail.frequency.setValueAtTime(64,now+.08);tail.frequency.exponentialRampToValueAtTime(28,now+.95);tg.gain.setValueAtTime(.0001,now+.06);tg.gain.exponentialRampToValueAtTime(.13,now+.12);tg.gain.exponentialRampToValueAtTime(.0001,now+1);tail.connect(tg);tg.connect(master);tail.start(now+.06);tail.stop(now+1.02);
-  setTimeout(()=>ctx.close(),1300);
-}catch(e){}}
+function popSound(){
+  try{
+    explosionAudio.pause();
+    explosionAudio.currentTime=0;
+    explosionAudio.play().catch(e=>console.log('Explosion audio could not play:',e));
+  }catch(e){console.log(e)}
+}
 function blastConfetti(){const colors=['#ffcf33','#ff4f75','#22c878','#32a9ff','#b45cff','#ffffff','#ff8a32'];for(let i=0;i<64;i++){const p=document.createElement('i');p.className='confetti-burst';p.style.left=(i%2===0?18+Math.random()*7:75+Math.random()*7)+'vw';p.style.background=colors[Math.floor(Math.random()*colors.length)];p.style.setProperty('--bx',(Math.random()*46-23)+'vw');p.style.setProperty('--by',(-22-Math.random()*62)+'vh');p.style.setProperty('--spin',(Math.random()*1200-600)+'deg');p.style.setProperty('--duration',(1.1+Math.random()*.9)+'s');document.body.appendChild(p);setTimeout(()=>p.remove(),2200)}}
 function dropConfetti(){const colors=['#ffcf33','#ff4f75','#22c878','#32a9ff','#b45cff','#ffffff','#ff8a32'];for(let i=0;i<9;i++){const p=document.createElement('i');p.className='confetti-piece';p.style.left=(Math.random()*100)+'vw';p.style.background=colors[Math.floor(Math.random()*colors.length)];p.style.setProperty('--dx',(Math.random()*34-17)+'vw');p.style.setProperty('--duration',(4.5+Math.random()*3.5)+'s');p.style.animationDelay=(Math.random()*.7)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),8500)}}
 function startPartyRain(){if(partyRainTimer)return;dropConfetti();partyRainTimer=setInterval(dropConfetti,650)}
