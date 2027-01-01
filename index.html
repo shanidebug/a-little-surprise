@@ -78,6 +78,8 @@ birthdayAudio.preload='auto';
 const explosionAudio=new Audio('https://raw.githubusercontent.com/shanidebug/a-little-surprise/main/Bomb_Explosion__during_War_-_NO_Copyright_-_Free_Sound_Effects%28256k%29.mp3');
 explosionAudio.preload='auto';
 explosionAudio.volume=1;
+// Start loading the explosion before the visitor clicks, so playback can begin immediately.
+explosionAudio.load();
 let musicOn=false,partyRainTimer=null;
 function popSound(){
   try{
